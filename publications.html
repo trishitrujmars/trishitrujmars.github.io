@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications | PGSSL</title>
-  <link rel="icon" href="logo.png" type="image/png" />
+  
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -238,7 +238,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1fr;
       gap: 2rem;
       align-items: center;
     }
@@ -1139,6 +1139,21 @@
     nav a::after {
       background: var(--accent);
     }
+  #menu-toggle i:empty:before{content:"☰";font-family:Arial}
+    .publication-year-group{opacity:1}
+    .pub-card.fade-in{opacity:1;transform:none}
+  
+    .hero {padding-bottom:1.5rem}
+    .hero + .section {padding-top:0}
+    .spotlight {display:grid; grid-template-columns:22% 1fr; gap:3%; border-block:1px solid #cdd5df; padding:clamp(24px,3vw,42px) 0; margin-bottom:2rem; scroll-margin-top:108px; color:#1d2430}
+    .citation {font-size:.94rem; color:#505b69; padding-top:.3rem}
+    .citation span {display:block; color:#0066bc; font-weight:700; text-transform:uppercase; font-size:.76rem; letter-spacing:.13em; margin-bottom:.65rem}
+    .spotlight h2 {font:700 clamp(1.35rem,2.15vw,2rem)/1.2 "Space Grotesk",Arial,sans-serif; letter-spacing:-.025em; text-wrap:balance; margin:0}
+    .spotlight p {max-width:76ch; line-height:1.65; margin:.9rem 0; color:#303944}
+    .spotlight .byline {font-size:.9rem; color:#596371}
+    .spotlight a {color:#0066bc; font-weight:700; font-size:.94rem}
+    .spotlight a:hover {text-decoration:underline}
+    @media(max-width:760px){.spotlight{grid-template-columns:1fr;gap:1rem}.citation span{margin-bottom:.2rem}}
   </style>
 </head>
 <body>
@@ -1170,7 +1185,7 @@
         <a href="index.html#team">Team</a>
         <a href="index.html#projects">Projects</a>
         <a href="index.html#news">News</a>
-        <a href="#footer" class="nav-cta">Contact</a>
+        <a href="mailto:trishitruj@okayama-u.ac.jp" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
@@ -1190,138 +1205,119 @@
           </p>
         </div>
 
-        <div class="hero-panel fade-in">
-          <div class="hero-panel-content">
-            <div class="hero-mini-grid">
-              <div class="hero-mini">
-                <i class="fas fa-file-lines"></i>
-                <h3>Complete Listing</h3>
-                <p>All publications shown in your screenshots are included here in one unified list.</p>
-              </div>
-              <div class="hero-mini">
-                <i class="fas fa-filter"></i>
-                <h3>Full Tagging</h3>
-                <p>Filters are generated directly from the paper tags, so categories stay consistent.</p>
-              </div>
-              <div class="hero-mini">
-                <i class="fas fa-magnifying-glass"></i>
-                <h3>Searchable</h3>
-                <p>Search by author, title, journal, topic, year, or keyword.</p>
-              </div>
-              <div class="hero-mini">
-                <i class="fas fa-link"></i>
-                <h3>DOI Ready</h3>
-                <p>Each publication card includes a DOI link for quick access.</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-header fade-in">
-        <div class="section-tag">
-          <i class="fas fa-star"></i>
-          Featured Publication
+      <article class="spotlight" id="featured" aria-labelledby="featured-title">
+        <div class="citation">
+          <span>Featured paper</span>
+          <cite>npj Space Exploration</cite> · 2026
         </div>
-        <h2>Recent highlight</h2>
-        <p>
-          A recent study connecting Martian delta morphology, laboratory tank experiments, and the timing of hydrologic change on ancient Mars.
-        </p>
+        <div>
+          <h2 id="featured-title">Delta morphology reveals timings of early ocean regression and hydrologic shift on ancient Mars</h2>
+          <p class="byline">Ren Kito, Hitoshi Hasegawa, Trishit Ruj, Tetsuji Muto, Gian Gabriele Ori and Goro Komatsu</p>
+          <p>By comparing Martian deltas with those formed in laboratory tanks, Kito and colleagues traced how water levels changed as an early ocean receded and lakes later formed in isolated basins.</p>
+          <a href="https://doi.org/10.1038/s44453-026-00056-7" target="_blank" rel="noopener">Read the paper ↗</a>
+        </div>
+      </article>
+
+<section id="papers" aria-label="Publications">
+  <h2>Publications</h2>
+  <div class="tools">
+    <input type="search" id="query" aria-label="Search publications"
+           placeholder="Search by title, author, journal or DOI">
+    <select id="year" aria-label="Year"><option value="">All years</option></select>
+    <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
+  </div>
+  <div class="results">
+    <output id="matches" aria-live="polite"></output>
+    <button type="button" id="clear">Clear filters</button>
+  </div>
+  <div id="entries"></div>
+</section>
+<style>
+#papers{padding:24px 0;color:#1d232d;--blue:#0563b6}
+#papers h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;margin:0 0 22px}
+#papers .tools,#papers .results,#papers .actions{display:flex;align-items:center;gap:12px}
+#papers input,#papers select{font:inherit;font-size:16px;min-width:0;height:48px;padding:0 14px;color:#222d3e;background:white;border:1px solid #cdd4dd;border-radius:10px}
+#papers input{flex:1}
+#papers select{max-width:28%}
+#papers .results{justify-content:space-between;padding:14px 0;color:#596575;font-size:14px}
+#papers button,#papers summary,#papers .actions a{font:inherit;font-size:14px;font-weight:600;color:var(--blue);cursor:pointer}
+#papers button{border:0;background:none;padding:5px}
+#papers .volume{display:grid;grid-template-columns:16% 1fr;gap:3%;border-top:1px solid #bcc8d5;scroll-margin-top:82px}
+#papers h3{font-size:32px;letter-spacing:-.045em;color:var(--blue);margin:22px 0 0}
+#papers article{padding:25px 0}
+#papers article+article{border-top:1px solid #dce1e7}
+#papers h4{font-size:clamp(19px,2vw,23px);line-height:1.32;letter-spacing:-.022em;margin:7px 0}
+#papers h4 a{color:inherit}
+#papers a:hover,#papers summary:hover,#papers button:hover{text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+#papers p{line-height:1.6;margin:8px 0;max-width:85ch}
+#papers .authors,#papers .journal{font-size:15px;color:#526174}
+#papers .journal{font-weight:600;color:#375779}
+#papers .actions{gap:22px;flex-wrap:wrap;margin-top:15px}
+#papers details{margin-top:12px}
+#papers details p:last-child{color:#596575;font-size:14px}
+@media(max-width:760px){
+  #papers .tools{flex-wrap:wrap}
+  #papers input{flex-basis:100%}
+  #papers select{flex:1;max-width:calc(50% - 6px)}
+  #papers .volume{grid-template-columns:1fr;gap:0}
+  #papers article{padding:16px 0}
+  #papers h3{font-size:26px}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const el=id=>document.getElementById(id);
+  const years=[...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a);
+  const topics=[...new Set(publications.flatMap(p=>p.tags))].sort();
+  years.forEach(y=>el('year').add(new Option(y,y)));
+  topics.forEach(t=>el('topic').add(new Option(t,t)));
+  function paper(p){
+    const extra=p.article?`<a href="${p.article}" target="_blank" rel="noopener">ScienceDirect ↗</a>`:'';
+    return `<article>
+      <div class="journal">${p.journal}</div>
+      <h4><a href="${p.doi}" target="_blank" rel="noopener">${p.title}</a></h4>
+      <p class="authors">${p.authors}</p>
+      <div class="actions">
+        <a href="${p.doi}" target="_blank" rel="noopener">DOI ↗</a>${extra}
       </div>
-
-      <div class="featured-paper fade-in">
-        <div class="featured-content">
-          <div class="featured-badge">
-            <i class="fas fa-award"></i>
-            Featured Paper
-          </div>
-          <h3>Delta morphology reveals timings of early ocean regression and hydrologic shift on ancient Mars</h3>
-          <div class="featured-authors">Ren Kito; Hitoshi Hasegawa; Trishit Ruj; Tetsuji Muto; Gian Gabriele Ori; Goro Komatsu</div>
-          <div class="featured-meta">
-            <span class="pill"><i class="fas fa-book"></i> npj Space Exploration</span>
-            <span class="pill"><i class="fas fa-calendar"></i> 2026</span>
-            <span class="pill"><i class="fas fa-water"></i> Martian Deltas</span>
-          </div>
-          <p>
-            This work combines satellite observations with controlled tank experiments to show how
-            Martian delta forms record falling and rising water levels, helping constrain the shift
-            from an early ocean and regression to younger localized lake systems.
-          </p>
-          <div class="featured-links">
-            <a class="link-btn primary" href="https://doi.org/10.1038/s44453-026-00056-7" target="_blank" rel="noopener">
-              <i class="fas fa-arrow-up-right-from-square"></i>
-              View Paper
-            </a>
-            <a class="link-btn" href="https://doi.org/10.1038/s44453-026-00056-7" target="_blank" rel="noopener">
-              <i class="fas fa-link"></i>
-              DOI
-            </a>
-          </div>
-        </div>
-
-        <div class="featured-visual">
-          <div class="visual-ring r1"></div>
-          <div class="visual-ring r2"></div>
-          <div class="visual-core"></div>
-
-          <div class="visual-card v1">
-            <span>Focus</span>
-            <strong>Ocean regression on Mars</strong>
-            <p>Delta morphology used to read the timing of ancient hydrologic change.</p>
-          </div>
-
-          <div class="visual-card v2">
-            <span>Approach</span>
-            <strong>Tank experiments + orbit</strong>
-            <p>Laboratory deltas compared with Martian landforms observed from spacecraft.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="stats-bar fade-in">
-        <div class="stat-box">
-          <div class="stat-label">Total Publications</div>
-          <div class="stat-value" id="totalCount">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Visible Results</div>
-          <div class="stat-value" id="visibleCount">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Available Tags</div>
-          <div class="stat-value" id="tagCount">0</div>
-        </div>
-      </div>
-
-      <div class="section-header fade-in" style="margin-top: 3rem;">
-        <div class="section-tag">
-          <i class="fas fa-layer-group"></i>
-          Publication List
-        </div>
-        <h2>Browse publications</h2>
-        <p>
-          Filter by body, process, method, or topic, or use the search box to find a specific paper quickly.
-        </p>
-      </div>
-
-      <div class="controls fade-in">
-        <div class="search-box">
-          <i class="fas fa-search"></i>
-          <input type="text" id="searchInput" placeholder="Search papers, journals, authors, topics, or keywords" />
-        </div>
-
-        <div class="filters" id="filters"></div>
-      </div>
-
-      <div class="publications-grid" id="publicationsGrid"></div>
-
-      <div class="empty-state" id="emptyState">
-        No publications match your search or selected tag.
-      </div>
+      <details><summary>Summary</summary>
+        <p>${p.summary}</p><p>${p.tags.join(' · ')}</p>
+      </details>
+    </article>`;
+  }
+  function render(){
+    const year=el('year').value,topic=el('topic').value;
+    const words=el('query').value.toLowerCase().trim().split(/\s+/);
+    const hits=publications.filter(p=>{
+      const text=Object.values(p).flat().join(' ').toLowerCase();
+      return (!year||String(p.year)===year)&&(!topic||p.tags.includes(topic))
+        &&words.every(w=>text.includes(w));
+    });
+    el('matches').textContent=hits.length?
+      hits.length+' of '+publications.length+' papers':'No matching papers';
+    el('entries').innerHTML=years.map(y=>{
+      const group=hits.filter(p=>p.year===y);
+      return group.length?`<div class="volume" id="year-${y}">
+        <h3>${y}</h3><div>${group.map(paper).join('')}</div>
+      </div>`:'';
+    }).join('');
+  }
+  el('query').oninput=render;
+  el('year').onchange=el('topic').onchange=render;
+  el('clear').onclick=()=>{
+    for(const id of ['query','year','topic'])el(id).value='';
+    render();
+    el('query').focus();
+  };
+  render();
+});
+</script>
     </div>
   </section>
 
@@ -1352,6 +1348,16 @@
 
   <script>
     const publications = [
+      {
+        year: 2027,
+        title: "Surface graben geometry constrains deep magma transport beneath Cerberus Fossae, Mars",
+        authors: "Trishit Ruj; Tridib Kumar Mondal; Anubhab Dey; Gowri Giri; P.B. Hiral; Manojit Chakraborty; Keisuke Onodera; Jun Kameda; Hitoshi Hasegawa",
+        journal: "Icarus, 465, 117425 (April 2027)",
+        summary: "We use the geometry of grabens at Cerberus Fossae to estimate magma overpressure and the depth at which the underlying dikes originated.",
+        doi: "https://doi.org/10.1016/j.icarus.2026.117425",
+        article: "https://www.sciencedirect.com/science/article/pii/S0019103526004914",
+        tags: ["Mars", "Tectonics", "Cerberus Fossae", "Volcanism", "Dikes", "Structural Geology"]
+      },
       {
         year: 2026,
         title: "Breaching of Valles Marineris led to ~34 m Martian sea level rise",
@@ -1525,144 +1531,6 @@
       }
     ];
 
-    const tagPriority = [
-      "Mars",
-      "Moon",
-      "Asteroid",
-      "Earth",
-      "Ryugu",
-      "Glaciation",
-      "Climate",
-      "Ice",
-      "Periglacial",
-      "Tectonics",
-      "Volcanism",
-      "Hazards",
-      "Geomorphology",
-      "Remote Sensing",
-      "Geologic Mapping",
-      "Structural Geology",
-      "Chronology",
-      "Boulders",
-      "Surface Processes",
-      "Landing Sites"
-    ];
-
-    const searchInput = document.getElementById("searchInput");
-    const filtersContainer = document.getElementById("filters");
-    const publicationsGrid = document.getElementById("publicationsGrid");
-    const emptyState = document.getElementById("emptyState");
-    const totalCount = document.getElementById("totalCount");
-    const visibleCount = document.getElementById("visibleCount");
-    const tagCount = document.getElementById("tagCount");
-
-    let activeFilter = "All";
-
-    function getAllTags() {
-      const set = new Set();
-      publications.forEach(pub => pub.tags.forEach(tag => set.add(tag)));
-      const allTags = Array.from(set);
-      allTags.sort((a, b) => {
-        const ai = tagPriority.indexOf(a);
-        const bi = tagPriority.indexOf(b);
-        if (ai !== -1 && bi !== -1) return ai - bi;
-        if (ai !== -1) return -1;
-        if (bi !== -1) return 1;
-        return a.localeCompare(b);
-      });
-      return allTags;
-    }
-
-    function createFilters() {
-      const tags = getAllTags();
-      tagCount.textContent = tags.length;
-
-      const allButtons = ["All", ...tags];
-      filtersContainer.innerHTML = allButtons.map(tag => `
-        <button class="filter-btn ${tag === "All" ? "active" : ""}" data-filter="${tag}">
-          ${tag}
-        </button>
-      `).join("");
-
-      document.querySelectorAll(".filter-btn").forEach(button => {
-        button.addEventListener("click", () => {
-          document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
-          button.classList.add("active");
-          activeFilter = button.dataset.filter;
-          renderPublications();
-        });
-      });
-    }
-
-    function createPublicationCard(pub, index) {
-      const topBadges = pub.tags.slice(0, 2);
-
-      return `
-        <article class="pub-card fade-in">
-          <span class="pub-number">${index + 1}</span>
-          <div class="pub-top">
-            ${topBadges.map(item => `<span class="pub-badge">${item}</span>`).join("")}
-          </div>
-
-          <h3 class="pub-title">${pub.title}</h3>
-          <div class="pub-authors">${pub.authors}</div>
-          <div class="pub-journal">${pub.journal}</div>
-          <div class="pub-desc">${pub.summary}</div>
-
-          <div class="pub-tags">
-            ${pub.tags.map(tag => `<span class="tag-chip">${tag}</span>`).join("")}
-          </div>
-
-          <div class="pub-links">
-            <a class="pub-link" href="${pub.doi}" target="_blank" rel="noopener">
-              <i class="fas fa-link"></i> DOI
-            </a>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderPublications() {
-      const query = searchInput.value.trim().toLowerCase();
-
-      const filtered = publications.filter(pub => {
-        const matchesFilter = activeFilter === "All" || pub.tags.includes(activeFilter);
-        const haystack = [
-          pub.title,
-          pub.authors,
-          pub.journal,
-          pub.summary,
-          pub.year,
-          ...pub.tags
-        ].join(" ").toLowerCase();
-        const matchesSearch = query === "" || haystack.includes(query);
-        return matchesFilter && matchesSearch;
-      });
-
-      filtered.sort((a, b) => b.year - a.year);
-
-      const byYear = filtered.reduce((groups, pub) => {
-        const year = String(pub.year);
-        if (!groups[year]) groups[year] = [];
-        groups[year].push(pub);
-        return groups;
-      }, {});
-
-      publicationsGrid.innerHTML = Object.keys(byYear)
-        .sort((a, b) => Number(b) - Number(a))
-        .map(year => `
-          <section class="publication-year-group" aria-labelledby="year-${year}">
-            <h3 class="year-heading" id="year-${year}">${year}</h3>
-            ${byYear[year].map(createPublicationCard).join("")}
-          </section>
-        `).join("");
-      emptyState.style.display = filtered.length === 0 ? "block" : "none";
-      visibleCount.textContent = filtered.length;
-      totalCount.textContent = publications.length;
-
-      document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
-    }
-
     const canvas = document.getElementById("starfield");
     const ctx = canvas.getContext("2d");
     let stars = [];
@@ -1751,11 +1619,6 @@
       threshold: 0.12,
       rootMargin: "0px 0px -50px 0px"
     });
-
-    createFilters();
-    renderPublications();
-
-    searchInput.addEventListener("input", renderPublications);
 
     document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
   </script>
